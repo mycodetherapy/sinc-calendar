@@ -1,0 +1,5 @@
+[tool.basedpyright]
+typeCheckingMode = "off"
+reportMissingImports = "none"
+reportMissingTypeStubs = "none"
+

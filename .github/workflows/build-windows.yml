@@ -1,0 +1,31 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build exe (PyInstaller)
+        run: |
+          pyinstaller --clean --noconfirm --onefile --name "sinc-calendar-sync" --workpath build --specpath build --distpath dist sinc_calendar_sync/cli.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinc-calendar-sync-windows
+          path: dist/sinc-calendar-sync.exe
+
