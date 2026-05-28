@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Excel artifacts
+*.xlsx
+
